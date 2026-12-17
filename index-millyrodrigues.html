@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Milly Rodrigues (@eumillyrodrigues)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://app.melo00.online/u.js"></script>
+<style>
+  :root{
+    --blue:#00aff0;
+    --text:#1a1a1a;
+    --muted:#8a96a3;
+    --line:#ebeef0;
+    --bg:#ffffff;
+    --soft:#f6f7f8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{background:#e9ecef}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Inter","Segoe UI",Roboto,Arial,Helvetica,sans-serif;
+    color:var(--text);
+    display:flex;justify-content:center;
+  }
+  .app{
+    width:100%;max-width:480px;min-height:100vh;background:var(--bg);
+    position:relative;overflow-x:hidden;
+  }
+  button{font-family:inherit;border:0;background:none;cursor:pointer}
+
+  /* ===== LOGO ===== */
+  .logo-bar{
+    height:64px;background:#fff;border-bottom:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;padding:8px 16px;
+  }
+  .logo-bar img{max-height:44px;max-width:60%;width:auto;height:auto;object-fit:contain;display:block}
+  .logo-bar svg{height:40px;width:auto;max-width:78%;display:block}
+  .logo-ph{
+    height:44px;width:160px;border:2px dashed #cfd6dc;border-radius:8px;
+    display:flex;align-items:center;justify-content:center;
+    color:#aab4bd;font-size:13px;font-weight:700;letter-spacing:1px;
+  }
+
+  /* ===== COVER ===== */
+  .cover{
+    position:relative;height:160px;
+    background:#c9a89a center/cover no-repeat;
+    background-image:var(--cover-img, linear-gradient(135deg,#d9b8a6,#b98672 50%,#8a5a4a));
+  }
+  .cover::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 45%);
+  }
+  .cover-top{
+    position:absolute;z-index:2;top:0;left:0;right:0;
+    display:flex;align-items:flex-start;gap:12px;padding:6px 14px 0 12px;color:#fff;
+  }
+  .back{width:36px;height:40px;display:flex;align-items:center;justify-content:center;color:#fff;margin-top:2px}
+  .back svg{width:24px;height:24px}
+  .cover-info{padding-top:2px;margin-left:10px}
+  .cover-name{display:flex;align-items:center;gap:4px;font-size:17px;font-weight:700;line-height:22px}
+  .cover-name svg{width:17px;height:17px}
+  .stats{display:flex;align-items:center;gap:6px;margin-top:3px;font-size:13px;font-weight:500}
+  .stats span{display:inline-flex;align-items:center;gap:4px}
+  .stats svg{width:15px;height:15px}
+  .stats i{font-style:normal;opacity:.8}
+
+  /* ===== PROFILE ===== */
+  .profile{position:relative;padding:0 16px}
+  .avatar{
+    position:absolute;top:-58px;left:16px;
+    width:88px;height:88px;border-radius:50%;
+    border:3px solid #fff;background:#e0c1b0 center/cover no-repeat;
+    background-image:var(--avatar-img, linear-gradient(135deg,#f0d3c2,#c99a82));
+    box-shadow:0 0 0 1px #e1d2cb;
+  }
+  .share{
+    position:absolute;right:16px;top:-22px;
+    width:46px;height:46px;border-radius:50%;background:#fff;
+    border:1px solid var(--line);display:flex;align-items:center;justify-content:center;
+    color:var(--blue);
+  }
+  .share svg{width:22px;height:22px}
+  .share:active{background:var(--soft)}
+  .pinfo{padding-top:44px}
+  .pname{display:flex;align-items:center;gap:5px;font-size:18px;font-weight:700;line-height:24px}
+  .pname svg{width:19px;height:19px;color:#4a5560}
+  .handle{font-size:14px;color:var(--muted);margin-top:4px}
+  .bio{margin-top:16px;font-size:15px;line-height:22px;color:#2a2a2a}
+
+  .sep{height:8px;background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+  /* ===== SUBSCRIPTION ===== */
+  .sub{padding:14px 16px 18px}
+  .sub-title{font-size:14px;font-weight:700;color:#8a96a3;letter-spacing:.3px;margin-bottom:10px}
+  .sub-btn{
+    width:100%;height:44px;border-radius:22px;background:var(--blue);color:#fff;
+    display:flex;align-items:center;justify-content:space-between;padding:0 20px;
+    font-size:13px;font-weight:700;text-transform:uppercase;
+  }
+  .sub-btn:active,.lock-btn:active{filter:brightness(.92)}
+  .sub-btn .price{text-transform:none}
+  .sub-head{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;cursor:pointer}
+  .sub-head svg{width:16px;height:16px;color:#8a96a3;transition:transform .25s ease;flex:none}
+  .pkg-list{display:flex;flex-direction:column;gap:12px}
+  .pkg-btn{text-transform:none}
+  .sub.closed .pkg-list{display:none}
+  .sub.closed .sub-head svg{transform:rotate(180deg)}
+
+  /* ===== TABS ===== */
+  .tabs{display:flex;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .tab{
+    flex:1;height:44px;font-size:12.5px;font-weight:700;color:#7b8794;
+    text-transform:uppercase;position:relative;
+  }
+  .tab.active{color:#111}
+  .tab.active::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:#111}
+
+  /* ===== LOCKED CONTENT (unused) ===== */
+  .locked{background:var(--soft);padding:32px 16px 40px;min-height:230px}
+  .lock-ico{display:flex;justify-content:center;margin-bottom:34px}
+  .lock-ico svg{width:56px;height:56px;color:#d3d8dc}
+  .lock-card{
+    border:1px solid #dfe3e6;border-radius:6px;padding:10px 14px 14px;background:transparent;
+  }
+  .counts{
+    display:flex;align-items:center;gap:10px;font-size:12px;color:#7b8794;margin-bottom:12px;
+  }
+  .counts span{display:inline-flex;align-items:center;gap:4px}
+  .counts svg{width:14px;height:14px}
+  .counts .push{margin-left:auto}
+  .lock-btn{
+    width:100%;min-height:50px;border-radius:25px;background:var(--blue);color:#fff;
+    font-size:13px;font-weight:700;text-transform:uppercase;padding:8px 40px;line-height:18px;
+  }
+  .spacer{height:70px;background:#fff}
+
+  /* ===== POSTS ===== */
+  .posts{display:flex;flex-direction:column;gap:38px;padding:20px 16px 28px}
+  .post{padding-bottom:6px}
+  .post-head{display:flex;align-items:flex-start;gap:10px}
+  .post-ava{
+    width:42px;height:42px;border-radius:50%;flex:none;
+    border:2px solid #fff;box-shadow:0 0 0 1px var(--line);
+    background:#e0c1b0 center/cover no-repeat;
+    background-image:var(--avatar-img, linear-gradient(135deg,#f0d3c2,#c99a82));
+  }
+  .post-id{flex:1;min-width:0}
+  .post-name{display:flex;align-items:center;gap:5px;font-size:16px;font-weight:700;line-height:20px}
+  .post-name .vf{width:16px;height:16px;color:#3f4a54;flex:none}
+  .post-user{font-size:14px;color:var(--muted);margin-top:2px}
+  .post-meta{display:flex;align-items:center;gap:10px;margin-left:auto;padding-top:2px}
+  .post-time{font-size:13px;color:var(--muted);white-space:nowrap}
+  .post-dots{display:flex;color:#8a96a3}
+  .post-dots svg{width:18px;height:18px}
+  .post-text{font-size:15px;line-height:21px;color:#1a1a1a;margin:14px 0 16px}
+  .post video,.post img.post-media{display:block;width:100%;height:auto;border-radius:12px;background:#000}
+  .post video{filter:blur(10px)}
+  .post .locked{margin:14px -16px 0;padding:26px 16px 30px;min-height:0}
+  .post .lock-ico{margin-bottom:22px}
+  .post-actions{display:flex;align-items:center;gap:18px;margin-top:18px;padding-bottom:2px}
+  .post-actions button{display:inline-flex;align-items:center;gap:7px;color:#8a96a3;font-size:13px;font-weight:700;letter-spacing:.2px;padding:2px 0}
+  .post-actions button:hover{color:#5b6670}
+  .post-actions svg{width:21px;height:21px}
+  .post-actions .push{margin-left:auto}
+  .post-reacts{display:flex;flex-direction:column;align-items:flex-start;gap:7px;margin-top:16px}
+  .react-pill{display:inline-flex;align-items:center;gap:8px;padding:3px 14px 3px 3px;border-radius:999px;background:#f1f2f4}
+  .react-pill i{width:24px;height:24px;border-radius:50%;background:#f2455f;display:flex;align-items:center;justify-content:center}
+  .react-pill i svg{width:13px;height:13px;color:#fff;fill:#fff}
+  .react-pill b{font-size:13px;font-weight:600;color:#1a1a1a}
+  .react-count{font-size:14px;color:#1a1a1a}
+
+  /* ===== MEDIA ===== */
+  .media{padding:16px}
+  .media-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+  .media-top b{font-size:13px;font-weight:700;letter-spacing:.3px;color:#8a96a3}
+  .media-tools{display:flex;gap:16px;color:#8a96a3}
+  .media-tools svg{width:18px;height:18px}
+  .chips{display:flex;gap:8px;margin-bottom:14px;overflow-x:auto;padding-bottom:2px}
+  .chip{
+    flex:none;padding:7px 15px;border-radius:999px;background:#f1f2f4;
+    font-size:13px;font-weight:600;color:#5b6670;white-space:nowrap;
+  }
+  .chip.active{background:#d6f0fd;color:#0079b8}
+  .media-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+  .lock-tile{position:relative;aspect-ratio:1;border-radius:8px;background:#f2f3f4;display:flex;align-items:center;justify-content:center}
+  .lock-tile>svg{width:46px;height:46px;color:#d6dbdf}
+  .lock-tile .cnt{
+    position:absolute;left:7px;bottom:6px;display:inline-flex;align-items:center;gap:3px;
+    font-size:11px;font-weight:600;color:#9aa5af;
+  }
+  .lock-tile .cnt svg{width:13px;height:13px}
+
+  /* ===== TOAST ===== */
+  .toast{
+    position:fixed;left:50%;bottom:30px;transform:translate(-50%,20px);
+    background:#222;color:#fff;font-size:13px;padding:10px 16px;border-radius:20px;
+    opacity:0;pointer-events:none;transition:.25s;z-index:50;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- LOGO -->
+  <div class="logo-bar" id="logoBar" style="display:none"></div>
+
+  <!-- COVER -->
+  <div class="cover" id="cover">
+    <div class="cover-top">
+      <button class="back" id="btnBack" aria-label="Back">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 5l-7 7 7 7"/></svg>
+      </button>
+      <div class="cover-info">
+        <div class="cover-name">Milly Rodrigues
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l2.4 1.7 2.9-.2 1.1 2.7 2.5 1.5-.7 2.8 1 2.7-2 2.1-.3 2.9-2.8.9-1.8 2.3L12 20l-2.3 1.9-1.8-2.3-2.8-.9-.3-2.9-2-2.1 1-2.7-.7-2.8 2.5-1.5 1.1-2.7 2.9.2z" transform="translate(0 -1) scale(.95) translate(.6 1)"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+        </div>
+        <div class="stats">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><circle cx="9" cy="9.5" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg>788</span>
+          <i>•</i>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3z"/></svg>132</span>
+          <i>•</i>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="2"/><path d="M8.2 8.2a5.4 5.4 0 000 7.6M15.8 8.2a5.4 5.4 0 010 7.6M5.4 5.4a9.4 9.4 0 000 13.2M18.6 5.4a9.4 9.4 0 010 13.2"/></svg>24</span>
+          <i>•</i>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0112 7.8a4.3 4.3 0 017.5 2.5c0 5.6-7.5 10.2-7.5 10.2z"/></svg>196.8k</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROFILE -->
+  <section class="profile">
+    <div class="avatar" id="avatar"></div>
+    <button class="share" id="btnShare" aria-label="Share">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v4a2 2 0 01-2 2H6a2 2 0 01-2-2V8a2 2 0 012-2h4"/></svg>
+    </button>
+
+    <div class="pinfo">
+      <div class="pname">Milly Rodrigues
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l2.4 1.7 2.9-.2 1.1 2.7 2.5 1.5-.7 2.8 1 2.7-2 2.1-.3 2.9-2.8.9-1.8 2.3L12 20l-2.3 1.9-1.8-2.3-2.8-.9-.3-2.9-2-2.1 1-2.7-.7-2.8 2.5-1.5 1.1-2.7 2.9.2z" transform="translate(0 -1) scale(.95) translate(.6 1)"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+      </div>
+      <div class="handle">@eumillyrodrigues</div>
+      <p class="bio">Little redhead with different-colored eyes and not-so-innocent thoughts. 🤭🔥<br>Here, you'll get to know my most secret side…</p>
+    </div>
+  </section>
+
+  <div class="sep" style="height:1px;background:var(--line);border:0"></div>
+
+  <!-- SUBSCRIPTION -->
+  <section class="sub" id="subTop">
+    <div class="sub-title">SUBSCRIPTION</div>
+    <button class="sub-btn" id="btnSub" data-url="https://xyronbot.com.br/c/plan1month?moeda=USD"><span>Subscribe</span><span class="price">$8.00 per month</span></button>
+  </section>
+
+  <div class="sep"></div>
+
+  <!-- SUBSCRIPTION PACKAGES -->
+  <section class="sub" id="pkgSection">
+    <button class="sub-title sub-head" id="btnPkg">SUBSCRIPTION PACKAGES
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>
+    </button>
+    <div class="pkg-list">
+      <button class="sub-btn pkg-btn" data-url="https://xyronbot.com.br/c/plan3months?moeda=USD"><span>3 MONTHS</span><span>$19 total</span></button>
+      <button class="sub-btn pkg-btn" data-url="https://xyronbot.com.br/c/plan6month?moeda=USD"><span>6 MONTHS</span><span>$29 total</span></button>
+      <button class="sub-btn pkg-btn" data-url="https://xyronbot.com.br/c/plan12months?moeda=USD"><span>12 MONTHS</span><span>$49 total</span></button>
+    </div>
+  </section>
+
+  <div class="sep"></div>
+
+  <!-- TABS -->
+  <nav class="tabs">
+    <button class="tab active" id="tabPosts" data-tab="posts">516 posts</button>
+    <button class="tab" id="tabMedia" data-tab="media">944 media</button>
+  </nav>
+
+  <!-- POSTS -->
+  <section class="posts" id="posts">
+    <article class="post">
+      <div class="post-head">
+        <span class="post-ava"></span>
+        <div class="post-id">
+          <div class="post-name">Milly Rodrigues <svg class="vf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l2.4 1.7 2.9-.2 1.1 2.7 2.5 1.5-.7 2.8 1 2.7-2 2.1-.3 2.9-2.8.9-1.8 2.3L12 20l-2.3 1.9-1.8-2.3-2.8-.9-.3-2.9-2-2.1 1-2.7-.7-2.8 2.5-1.5 1.1-2.7 2.9.2z" transform="translate(0 -1) scale(.95) translate(.6 1)"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div>
+          <div class="post-user">@eumillyrodrigues</div>
+        </div>
+        <div class="post-meta">
+          <span class="post-time">Today</span>
+          <span class="post-dots"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></span>
+        </div>
+      </div>
+      <p class="post-text">🖤</p>
+      <video src="https://millyrodriguesprivado.vercel.app/slot1-millyrodrigues.mp4" autoplay muted loop controls preload="metadata" playsinline></video>
+      <div class="post-actions">
+        <button type="button" aria-label="Like"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0112 7.8a4.3 4.3 0 017.5 2.5c0 5.6-7.5 10.2-7.5 10.2z"/></svg></button>
+        <button type="button" aria-label="Comment"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg></button>
+        <button type="button" class="tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M14.4 9.3c-.5-.6-1.4-1-2.4-1-1.4 0-2.4.8-2.4 1.8 0 1.2 1.1 1.6 2.4 1.8 1.4.2 2.6.6 2.6 1.8 0 1-1.1 1.8-2.5 1.8-1 0-2-.4-2.6-1"/></svg><span>SEND TIP</span></button>
+        <button type="button" class="push" aria-label="Bookmark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 4h12v16l-6-4-6 4z"/></svg></button>
+      </div>
+      <div class="post-reacts">
+        <span class="react-pill"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0112 7.8a4.3 4.3 0 017.5 2.5c0 5.6-7.5 10.2-7.5 10.2z"/></svg></i><b>128</b></span>
+        <span class="react-count">128 reactions</span>
+      </div>
+    </article>
+
+    <article class="post">
+      <div class="post-head">
+        <span class="post-ava"></span>
+        <div class="post-id">
+          <div class="post-name">Milly Rodrigues <svg class="vf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l2.4 1.7 2.9-.2 1.1 2.7 2.5 1.5-.7 2.8 1 2.7-2 2.1-.3 2.9-2.8.9-1.8 2.3L12 20l-2.3 1.9-1.8-2.3-2.8-.9-.3-2.9-2-2.1 1-2.7-.7-2.8 2.5-1.5 1.1-2.7 2.9.2z" transform="translate(0 -1) scale(.95) translate(.6 1)"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div>
+          <div class="post-user">@eumillyrodrigues</div>
+        </div>
+        <div class="post-meta">
+          <span class="post-time">Yesterday</span>
+          <span class="post-dots"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></span>
+        </div>
+      </div>
+      <p class="post-text">🔥</p>
+      <video src="https://millyrodriguesprivado.vercel.app/slot2-millyrodrigues.mp4" autoplay muted loop controls preload="metadata" playsinline></video>
+      <div class="post-actions">
+        <button type="button" aria-label="Like"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0112 7.8a4.3 4.3 0 017.5 2.5c0 5.6-7.5 10.2-7.5 10.2z"/></svg></button>
+        <button type="button" aria-label="Comment"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg></button>
+        <button type="button" class="tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M14.4 9.3c-.5-.6-1.4-1-2.4-1-1.4 0-2.4.8-2.4 1.8 0 1.2 1.1 1.6 2.4 1.8 1.4.2 2.6.6 2.6 1.8 0 1-1.1 1.8-2.5 1.8-1 0-2-.4-2.6-1"/></svg><span>SEND TIP</span></button>
+        <button type="button" class="push" aria-label="Bookmark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 4h12v16l-6-4-6 4z"/></svg></button>
+      </div>
+      <div class="post-reacts">
+        <span class="react-pill"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0112 7.8a4.3 4.3 0 017.5 2.5c0 5.6-7.5 10.2-7.5 10.2z"/></svg></i><b>94</b></span>
+        <span class="react-count">94 reactions</span>
+      </div>
+    </article>
+
+    <article class="post">
+      <div class="post-head">
+        <span class="post-ava"></span>
+        <div class="post-id">
+          <div class="post-name">Milly Rodrigues <svg class="vf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l2.4 1.7 2.9-.2 1.1 2.7 2.5 1.5-.7 2.8 1 2.7-2 2.1-.3 2.9-2.8.9-1.8 2.3L12 20l-2.3 1.9-1.8-2.3-2.8-.9-.3-2.9-2-2.1 1-2.7-.7-2.8 2.5-1.5 1.1-2.7 2.9.2z" transform="translate(0 -1) scale(.95) translate(.6 1)"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div>
+          <div class="post-user">@eumillyrodrigues</div>
+        </div>
+        <div class="post-meta">
+          <span class="post-time">Yesterday</span>
+          <span class="post-dots"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></span>
+        </div>
+      </div>
+      <p class="post-text">Do you prefer posts on my feed or in your DMs?</p>
+      <div class="locked">
+        <div class="lock-ico">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 10V8a6 6 0 1112 0v2h1a1 1 0 011 1v10a1 1 0 01-1 1H5a1 1 0 01-1-1V11a1 1 0 011-1h1zm2 0h8V8a4 4 0 10-8 0v2zm4 4a1.8 1.8 0 00-1 3.3V19h2v-1.7A1.8 1.8 0 0012 14z"/></svg>
+        </div>
+        <div class="lock-card">
+          <div class="counts">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><circle cx="9" cy="9.5" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg><b style="font-weight:500">1</b></span>
+          </div>
+          <button class="lock-btn" id="btnLock">Subscribe to see the user's posts</button>
+        </div>
+      </div>
+      <div class="post-actions">
+        <button type="button" aria-label="Like"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0112 7.8a4.3 4.3 0 017.5 2.5c0 5.6-7.5 10.2-7.5 10.2z"/></svg></button>
+        <button type="button" aria-label="Comment"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg></button>
+        <button type="button" class="tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M14.4 9.3c-.5-.6-1.4-1-2.4-1-1.4 0-2.4.8-2.4 1.8 0 1.2 1.1 1.6 2.4 1.8 1.4.2 2.6.6 2.6 1.8 0 1-1.1 1.8-2.5 1.8-1 0-2-.4-2.6-1"/></svg><span>SEND TIP</span></button>
+        <button type="button" class="push" aria-label="Bookmark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 4h12v16l-6-4-6 4z"/></svg></button>
+      </div>
+      <div class="post-reacts">
+        <span class="react-pill"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0112 7.8a4.3 4.3 0 017.5 2.5c0 5.6-7.5 10.2-7.5 10.2z"/></svg></i><b>16</b></span>
+        <span class="react-count">16 reactions</span>
+      </div>
+    </article>
+  </section>
+
+  <!-- MEDIA -->
+  <section class="media" id="mediaGrid" style="display:none">
+    <div class="media-top">
+      <b>RECENT</b>
+      <div class="media-tools">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M6 12h12M9 17h6"/></svg>
+      </div>
+    </div>
+    <div class="chips">
+      <button class="chip active">All 944</button>
+      <button class="chip">Photos 788</button>
+      <button class="chip">Videos 132</button>
+      <button class="chip">Lives 24</button>
+    </div>
+    <div class="media-grid">
+      <div class="lock-tile"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 10V8a6 6 0 1112 0v2h1a1 1 0 011 1v10a1 1 0 01-1 1H5a1 1 0 01-1-1V11a1 1 0 011-1h1zm2 0h8V8a4 4 0 10-8 0v2z"/></svg><span class="cnt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><circle cx="9" cy="9.5" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg>1</span></div>
+      <div class="lock-tile"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 10V8a6 6 0 1112 0v2h1a1 1 0 011 1v10a1 1 0 01-1 1H5a1 1 0 01-1-1V11a1 1 0 011-1h1zm2 0h8V8a4 4 0 10-8 0v2z"/></svg><span class="cnt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><circle cx="9" cy="9.5" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg>1</span></div>
+      <div class="lock-tile"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 10V8a6 6 0 1112 0v2h1a1 1 0 011 1v10a1 1 0 01-1 1H5a1 1 0 01-1-1V11a1 1 0 011-1h1zm2 0h8V8a4 4 0 10-8 0v2z"/></svg><span class="cnt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><circle cx="9" cy="9.5" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg>1</span></div>
+      <div class="lock-tile"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 10V8a6 6 0 1112 0v2h1a1 1 0 011 1v10a1 1 0 01-1 1H5a1 1 0 01-1-1V11a1 1 0 011-1h1zm2 0h8V8a4 4 0 10-8 0v2z"/></svg><span class="cnt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><circle cx="9" cy="9.5" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg>1</span></div>
+      <div class="lock-tile"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 10V8a6 6 0 1112 0v2h1a1 1 0 011 1v10a1 1 0 01-1 1H5a1 1 0 01-1-1V11a1 1 0 011-1h1zm2 0h8V8a4 4 0 10-8 0v2z"/></svg><span class="cnt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><circle cx="9" cy="9.5" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg>1</span></div>
+      <div class="lock-tile"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 10V8a6 6 0 1112 0v2h1a1 1 0 011 1v10a1 1 0 01-1 1H5a1 1 0 01-1-1V11a1 1 0 011-1h1zm2 0h8V8a4 4 0 10-8 0v2z"/></svg><span class="cnt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><circle cx="9" cy="9.5" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg>1</span></div>
+      <div class="lock-tile"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 10V8a6 6 0 1112 0v2h1a1 1 0 011 1v10a1 1 0 01-1 1H5a1 1 0 01-1-1V11a1 1 0 011-1h1zm2 0h8V8a4 4 0 10-8 0v2z"/></svg><span class="cnt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><circle cx="9" cy="9.5" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg>1</span></div>
+      <div class="lock-tile"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 10V8a6 6 0 1112 0v2h1a1 1 0 011 1v10a1 1 0 01-1 1H5a1 1 0 01-1-1V11a1 1 0 011-1h1zm2 0h8V8a4 4 0 10-8 0v2z"/></svg><span class="cnt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><circle cx="9" cy="9.5" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg>1</span></div>
+      <div class="lock-tile"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 10V8a6 6 0 1112 0v2h1a1 1 0 011 1v10a1 1 0 01-1 1H5a1 1 0 01-1-1V11a1 1 0 011-1h1zm2 0h8V8a4 4 0 10-8 0v2z"/></svg><span class="cnt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><circle cx="9" cy="9.5" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg>1</span></div>
+      <div class="lock-tile"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 10V8a6 6 0 1112 0v2h1a1 1 0 011 1v10a1 1 0 01-1 1H5a1 1 0 01-1-1V11a1 1 0 011-1h1zm2 0h8V8a4 4 0 10-8 0v2z"/></svg><span class="cnt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><circle cx="9" cy="9.5" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg>1</span></div>
+      <div class="lock-tile"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 10V8a6 6 0 1112 0v2h1a1 1 0 011 1v10a1 1 0 01-1 1H5a1 1 0 01-1-1V11a1 1 0 011-1h1zm2 0h8V8a4 4 0 10-8 0v2z"/></svg><span class="cnt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><circle cx="9" cy="9.5" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg>1</span></div>
+      <div class="lock-tile"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 10V8a6 6 0 1112 0v2h1a1 1 0 011 1v10a1 1 0 01-1 1H5a1 1 0 01-1-1V11a1 1 0 011-1h1zm2 0h8V8a4 4 0 10-8 0v2z"/></svg><span class="cnt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><circle cx="9" cy="9.5" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg>1</span></div>
+      <div class="lock-tile"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 10V8a6 6 0 1112 0v2h1a1 1 0 011 1v10a1 1 0 01-1 1H5a1 1 0 01-1-1V11a1 1 0 011-1h1zm2 0h8V8a4 4 0 10-8 0v2z"/></svg><span class="cnt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><circle cx="9" cy="9.5" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg>1</span></div>
+      <div class="lock-tile"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 10V8a6 6 0 1112 0v2h1a1 1 0 011 1v10a1 1 0 01-1 1H5a1 1 0 01-1-1V11a1 1 0 011-1h1zm2 0h8V8a4 4 0 10-8 0v2z"/></svg><span class="cnt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><circle cx="9" cy="9.5" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg>1</span></div>
+      <div class="lock-tile"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 10V8a6 6 0 1112 0v2h1a1 1 0 011 1v10a1 1 0 01-1 1H5a1 1 0 01-1-1V11a1 1 0 011-1h1zm2 0h8V8a4 4 0 10-8 0v2z"/></svg><span class="cnt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><circle cx="9" cy="9.5" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg>1</span></div>
+    </div>
+  </section>
+  <div class="spacer"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  /* ====== CONFIGURATION ======
+     Set the images and the destination link for the subscription buttons. */
+  var CONFIG = {
+    logoImage:   "",        // Logo URL (top bar)
+    coverImage:  "https://millyrodriguesprivado.vercel.app/foto-capa-millyrodrigues.jpg",    // Cover image URL
+    avatarImage: "https://millyrodriguesprivado.vercel.app/foto-perfil-millyrodrigues.jpg",  // Profile photo URL
+    subscribeUrl: "https://xyronbot.com.br/c/plan1month?moeda=USD" // Fallback checkout link
+  };
+
+  if (CONFIG.logoImage) {
+    var img = document.createElement("img");
+    img.src = CONFIG.logoImage; img.alt = "Logo";
+    var bar = document.getElementById("logoBar");
+    bar.innerHTML = ""; bar.appendChild(img);
+  }
+  if (CONFIG.coverImage)  document.documentElement.style.setProperty("--cover-img",  "url('" + CONFIG.coverImage + "')");
+  if (CONFIG.avatarImage) document.documentElement.style.setProperty("--avatar-img", "url('" + CONFIG.avatarImage + "')");
+
+  var toastEl = document.getElementById("toast"), toastTimer;
+  function toast(msg){
+    toastEl.textContent = msg; toastEl.classList.add("show");
+    clearTimeout(toastTimer); toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 2200);
+  }
+
+  // Back
+  document.getElementById("btnBack").addEventListener("click", function(){
+    if (history.length > 1) history.back(); else window.scrollTo({top:0,behavior:"smooth"});
+  });
+
+  // Share
+  document.getElementById("btnShare").addEventListener("click", function(){
+    var data = { title: document.title, url: location.href };
+    if (navigator.share) { navigator.share(data).catch(function(){}); return; }
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(location.href).then(function(){ toast("Link copied"); }, function(){ toast("Could not copy the link"); });
+    } else { toast("Could not copy the link"); }
+  });
+
+  // Subscribe (each plan has its own checkout in data-url)
+  function goSubscribe(e){
+    var url = (e && e.currentTarget && e.currentTarget.dataset.url) || CONFIG.subscribeUrl;
+    if (url) {
+      // MELO: passes the UTMs + click code (src) to the checkout
+      window.location.href = (window.MELO_UTM && MELO_UTM.link) ? MELO_UTM.link(url) : url;
+    }
+    else { toast("Checkout link not configured"); }
+  }
+  document.getElementById("btnSub").addEventListener("click", goSubscribe);
+
+  // Locked post button → scroll to the plan buttons
+  document.getElementById("btnLock").addEventListener("click", function(){
+    document.getElementById("subTop").scrollIntoView({behavior:"smooth", block:"start"});
+  });
+
+  // Subscription packages (collapse + selection)
+  var btnPkg = document.getElementById("btnPkg"), pkgSection = document.getElementById("pkgSection");
+  btnPkg.addEventListener("click", function(){ pkgSection.classList.toggle("closed"); });
+  document.querySelectorAll(".pkg-btn").forEach(function(b){ b.addEventListener("click", goSubscribe); });
+
+  // Tabs
+  var tabs = document.querySelectorAll(".tab"),
+      postsEl = document.getElementById("posts"),
+      mediaEl = document.getElementById("mediaGrid");
+  tabs.forEach(function(t){
+    t.addEventListener("click", function(){
+      tabs.forEach(function(x){ x.classList.remove("active"); });
+      t.classList.add("active");
+      var isPosts = t.dataset.tab === "posts";
+      postsEl.style.display = isPosts ? "" : "none";
+      mediaEl.style.display = isPosts ? "none" : "";
+    });
+  });
+
+  // Media filter chips
+  var chips = document.querySelectorAll(".chip");
+  chips.forEach(function(c){
+    c.addEventListener("click", function(){
+      chips.forEach(function(x){ x.classList.remove("active"); });
+      c.classList.add("active");
+    });
+  });
+</script>
+</body>
+</html>
